@@ -1,8 +1,12 @@
 # Preparación de datos
 
 Estrategia aprobada por el equipo, documentada en
-[reports/estrategia_data_preparation.md](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/reports/estrategia_data_preparation.md).
-**Todavía no está implementada en código**: es el plan, no el resultado.
+[reports/estrategia_data_preparation.md](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/reports/estrategia_data_preparation.md)
+e implementada en
+[src/prepare.py](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/src/prepare.py)
+y
+[src/model.py](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/src/model.py).
+El resultado del modelado está en [Modelado](Modelado).
 
 ## Decisiones clave
 

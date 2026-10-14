@@ -5,9 +5,9 @@ Clasifica cada accidente reportado como incapacitante o no incapacitante,
 para que el área de SST priorice la atención con evidencia histórica en
 vez de solo criterio del supervisor.
 
-**Estado:** Fase 1 completa (ingesta, limpieza, EDA y estrategia de
-preparación de datos). El modelado todavía no empieza. Detalle de qué
-falta en [Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
+**Estado:** Hito 1 (ingesta, limpieza, EDA) e Hito 2 (modelado) completos.
+Modelo recomendado: Random Forest, recall 0.806 en test. Detalle de qué
+sigue en [Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
 
 ## Mapa del proyecto
 
@@ -16,7 +16,8 @@ falta en [Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
 | [Objetivo y problema](Objetivo-y-problema) | Contexto de negocio, tipo de problema de ML, variable objetivo |
 | [Datos y limpieza](Datos-y-limpieza) | Fuentes, columnas, valores faltantes, outliers, privacidad |
 | [Exploración de datos (EDA)](Exploración-de-datos) | Qué cubre cada notebook y los hallazgos principales |
-| [Preparación de datos](Preparación-de-datos) | Estrategia aprobada para entrenar el modelo (aún no implementada) |
+| [Preparación de datos](Preparación-de-datos) | Estrategia de preparación, implementada en `src/` |
+| [Modelado](Modelado) | Comparación de 5 algoritmos, experimentación y modelo recomendado |
 | [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Qué queda por decidir o construir |
 
 ## Dónde está cada cosa en el repositorio

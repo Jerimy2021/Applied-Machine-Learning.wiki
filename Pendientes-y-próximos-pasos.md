@@ -2,10 +2,11 @@
 
 ## Siguiente paso inmediato
 
-Implementar la [estrategia de preparación de datos](Preparación-de-datos)
-en `src/`: pipeline de limpieza, imputación, encoding y partición
-reproducible de train y test. Hoy solo existe como plan aprobado, no como
-código.
+Con el primer modelo base ya evaluado (ver [Modelado](Modelado)), lo
+siguiente es sumar el año 2024 al entrenamiento, para tener más casos
+reales de la clase minoritaria, y repetir la partición train/test con
+varias semillas para reportar un rango de recall, no un solo número (el
+test actual tiene solo 31 casos no incapacitantes).
 
 ## Decisiones que requieren al equipo de SST
 
@@ -14,9 +15,8 @@ código.
   3 casos sin cargo ANSI registrado.
 - **Posible doble registro:** 2 casos de una misma persona el mismo día
   con gravedad distinta.
-- **Sumar el año 2024 al entrenamiento:** decidir después del primer
-  modelo base, validando con SST si `días de descanso > 0` equivale a
-  incapacitante en esa fuente.
+- **Sumar el año 2024 al entrenamiento:** validar con SST si `días de
+  descanso > 0` equivale a incapacitante en esa fuente antes de sumarla.
 - **Agrupar `lugar`, `fuente_peligro` y `puesto_trabajo`:** tienen
   cientos de categorías, varias con un solo caso. Agruparlas requiere
   criterio de dominio de SST que todavía no está disponible.

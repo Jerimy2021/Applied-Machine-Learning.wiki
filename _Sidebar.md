@@ -5,6 +5,7 @@
 - [Datos y limpieza](Datos-y-limpieza)
 - [Exploración de datos](Exploración-de-datos)
 - [Preparación de datos](Preparación-de-datos)
+- [Modelado](Modelado)
 - [Pendientes y próximos pasos](Pendientes-y-próximos-pasos)
 
 **Repositorio**
