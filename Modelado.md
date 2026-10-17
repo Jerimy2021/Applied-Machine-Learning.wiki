@@ -62,22 +62,26 @@ hiperparámetros, sin volver a buscarlos) sobre 10 particiones distintas:
 Las 10 particiones superan el 0.70 que fija el objetivo: el modelo no
 depende de haber tenido suerte con la partición del notebook.
 
-## Modelo recomendado
+## Modelo recomendado (2019-2022)
 
 **Random Forest**, con `max_depth=12`, `max_features=sqrt`,
 `min_samples_leaf=7` y `n_estimators=1000`. Recall promedio 0.813 en 10
 particiones de test (rango 0.710 a 0.968). Cumple el objetivo de recall
-con un balance razonable de precisión.
+con un balance razonable de precisión. Esta es la salida de la
+comparación de algoritmos de arriba; más abajo, la extensión con 2024
+la actualiza como recomendación oficial.
 
 ## Experimento adicional: ¿ayuda el sobremuestreo sintético (SMOTENC)?
 
-El profesor sugirió, como opción, generar datos sintéticos ante el
-tamaño chico de la clase minoritaria (155 filas de 564). No se generó un
-dataset simulado completo — eso ya estaba descartado en
-[Preparación de datos](Preparación-de-datos) (un accidente inventado no
-es evidencia de SST) — sino que se probó específicamente **SMOTENC**:
-sobremuestreo que interpola vecinos entre casos reales, corriendo solo
-dentro de cada fold de train, nunca sobre test.
+**¿Qué es SMOTENC?** Genera filas sintéticas de la clase minoritaria
+interpolando entre casos reales similares, respetando que la mayoría de
+las columnas de X son categóricas (a diferencia del `SMOTE` clásico, que
+solo funciona con variables numéricas). Se evaluó como alternativa a
+`class_weight="balanced"`, corriendo solo dentro de cada fold de train,
+nunca sobre test. No es lo mismo que generar un dataset simulado
+completo, que sigue descartado (ver
+[Preparación de datos](Preparación-de-datos): un accidente inventado no
+es evidencia de SST).
 
 Se comparó el mismo Random Forest recomendado, con y sin SMOTENC, en 5
 intensidades de balanceo, sobre las mismas 10 particiones de la
@@ -103,35 +107,28 @@ evidencia, no como una idea sin probar. Código completo en
 `notebooks/04_modelado.ipynb` y en
 [reports/estrategia_data_preparation.md](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/reports/estrategia_data_preparation.md).
 
-## Experimento adicional: sumar 2024
+## Extensión validada: sumar 2024
 
-`accidentes_2024.csv` no trae `gravedad`, así que no se puede derivar
-`es_incapacitante` de la forma ya validada. Se probó usando `dias_dm > 0`
-como proxy: esa equivalencia coincide con la etiqueta real en 458 de 459
-filas del histórico 2019-2022, pero **no está confirmada por SST
-específicamente para la fuente 2024**.
+`accidentes_2024.csv` no trae `gravedad`, así que `es_incapacitante` se
+deriva con un proxy: `dias_dm > 0`. Coincide con la etiqueta real en 458
+de 459 filas del histórico 2019-2022, y **SST confirmó que la misma
+equivalencia aplica a la fuente 2024**.
 
 Con la población combinada (828 filas, mejor balanceada: 59.3% / 40.7%
 frente al 72.5% / 27.5% de 2019-2022 solo), Random Forest reafinado da un
 recall de 0.868 en test (IC 95%: 0.767 a 0.929) y, en 10 semillas, un
-rango de 0.806 a 0.882: mejor y más estable que con 2019-2022 solo.
+rango de 0.806 a 0.882 (media 0.852, desviación 0.025): más alto y más
+estable que con 2019-2022 solo (media 0.813, desviación 0.080).
 
-**Esto no reemplaza la recomendación oficial** hasta que SST confirme el
-supuesto del proxy (ver
-[Pendientes y próximos pasos](Pendientes-y-próximos-pasos)). Si se
-confirma, es el candidato natural para la siguiente iteración del
-modelo.
+![Comparación de recall: 2019-2022 solo vs. con 2024](https://raw.githubusercontent.com/Jerimy2021/Applied-Machine-Learning/develop/reports/figures/modelado_comparacion_2024.png)
+
+**Con el proxy ya confirmado por SST, este modelo pasa a ser la
+recomendación oficial del Hito 2**, en lugar del entrenado solo con
+2019-2022: mismo algoritmo y mismo criterio de selección, sobre una
+población más grande y mejor balanceada.
 
 ## Limitaciones
 
-- El experimento de 2024 depende de un supuesto todavía no confirmado
-  (ver arriba).
 - `experiencia_puesto_meses`, `sexo`, `area_responsabilidad` y `anio`
   quedan fuera de X (ver [Preparación de datos](Preparación-de-datos)).
 - `descripcion_accidente` (texto libre) no se usa en esta fase.
-- El `turno` de 2024 usa códigos de una letra (`D`, `M`, `N`, `T`, `C`)
-  distintos a los del histórico; no se unificaron porque no hay forma de
-  confirmar sin adivinar qué significa cada letra.
-
-Siguiente paso en
-[Pendientes y próximos pasos](Pendientes-y-próximos-pasos).

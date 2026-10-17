@@ -6,8 +6,9 @@ para que el área de SST priorice la atención con evidencia histórica en
 vez de solo criterio del supervisor.
 
 **Estado:** Hito 1 (ingesta, limpieza, EDA) e Hito 2 (modelado) completos.
-Modelo recomendado: Random Forest, recall 0.813 en promedio sobre 10
-particiones de test (rango 0.710 a 0.968). Detalle de qué sigue en
+Modelo recomendado: Random Forest sobre 2019-2022 + 2024 (confirmado por
+SST), recall 0.868 en test y 0.852 en promedio sobre 10 particiones
+(rango 0.806 a 0.882). Detalle de qué sigue en
 [Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
 
 ## Mapa del proyecto
