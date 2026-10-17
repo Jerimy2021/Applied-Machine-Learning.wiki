@@ -34,6 +34,11 @@ comparación (mayor recall y mejor F1): SVM y Random Forest.
 | SVM (RBF) | 0.880 | 0.258 | 0.792 |
 | Random Forest | 0.783 | 0.806 | 0.889 |
 
+**En palabras simples:** SVM identifica 9 de cada 10 casos leves durante
+el entrenamiento, pero en datos nuevos esa cifra cae a solo 8 de 31 (~1
+de cada 4). Random Forest acierta 25 de los mismos 31 casos leves (8 de
+cada 10), tanto en entrenamiento como en datos nuevos.
+
 SVM lideraba la comparación, pero se desploma en el test: predice casi
 todo como incapacitante (acierta las 82 filas de esa clase, pero solo 8
 de 31 no incapacitantes). Es un caso de sobreajuste a los pliegues de
