@@ -69,6 +69,40 @@ depende de haber tenido suerte con la partición del notebook.
 particiones de test (rango 0.710 a 0.968). Cumple el objetivo de recall
 con un balance razonable de precisión.
 
+## Experimento adicional: ¿ayuda el sobremuestreo sintético (SMOTENC)?
+
+El profesor sugirió, como opción, generar datos sintéticos ante el
+tamaño chico de la clase minoritaria (155 filas de 564). No se generó un
+dataset simulado completo — eso ya estaba descartado en
+[Preparación de datos](Preparación-de-datos) (un accidente inventado no
+es evidencia de SST) — sino que se probó específicamente **SMOTENC**:
+sobremuestreo que interpola vecinos entre casos reales, corriendo solo
+dentro de cada fold de train, nunca sobre test.
+
+Se comparó el mismo Random Forest recomendado, con y sin SMOTENC, en 5
+intensidades de balanceo, sobre las mismas 10 particiones de la
+validación con semillas:
+
+| Configuración | Recall medio (10 semillas) | Recall mínimo | Semillas ≥ 0.70 |
+|---|---|---|---|
+| Random Forest recomendado (sin SMOTENC) | **0.813** | 0.710 | **10/10** |
+| SMOTENC `sampling_strategy=0.4` | 0.806 | 0.677 | 9/10 |
+| SMOTENC `sampling_strategy=0.5` | 0.768 | 0.677 | 7/10 |
+| SMOTENC `sampling_strategy=0.6` | 0.745 | 0.645 | 6/10 |
+| SMOTENC `sampling_strategy=0.75` | 0.713 | 0.613 | 5/10 |
+| SMOTENC 1:1 (balance completo) | 0.690 | 0.581 | 6/10 |
+
+![Comparación de recall con y sin SMOTENC](https://raw.githubusercontent.com/Jerimy2021/Applied-Machine-Learning/develop/reports/figures/modelado_comparacion_smote.png)
+
+A más balanceo sintético, menos recall, sin excepciones en las 5
+intensidades probadas: el modelo recomendado es el único que supera el
+objetivo (recall ≥ 0.70) en las 10 semillas. SMOTENC mejora precisión y
+F1, pero no es lo que pide el objetivo de este proyecto. **No se adopta
+SMOTENC**; se documenta como alternativa evaluada y descartada con
+evidencia, no como una idea sin probar. Código completo en
+`notebooks/04_modelado.ipynb` y en
+[reports/estrategia_data_preparation.md](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/reports/estrategia_data_preparation.md).
+
 ## Experimento adicional: sumar 2024
 
 `accidentes_2024.csv` no trae `gravedad`, así que no se puede derivar
