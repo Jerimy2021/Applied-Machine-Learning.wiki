@@ -76,6 +76,34 @@ con un balance razonable de precisión. Esta es la salida de la
 comparación de algoritmos de arriba; más abajo, la extensión con 2024
 la actualiza como recomendación oficial.
 
+## Cómo se eligieron los hiperparámetros
+
+Un Random Forest es un conjunto de árboles de decisión que votan la
+predicción final. 3 números resumen cómo quedó configurado: cuántos
+árboles vota el bosque (`n_estimators`), qué tan profundo puede llegar
+cada árbol antes de decidir (`max_depth`) y cuántos casos mínimos necesita
+una rama final antes de poder decidir ahí (`min_samples_leaf`, para que no
+decida en base a 1-2 casos sueltos). La búsqueda de estos 3 números pasó
+por 3 etapas, todas optimizando el recall de la clase minoritaria:
+
+| Etapa | n_estimators | max_depth | min_samples_leaf | Recall |
+|---|---|---|---|---|
+| 1. Exploración (`RandomizedSearchCV`, 40 combinaciones al azar, 2019-2022) | 850 | 12 | 8 | 0.783 (CV) |
+| 2. Afinado (`GridSearchCV` acotado, 2019-2022) | 1000 | 12 | 7 | 0.806 (test) |
+| 3. Final (búsqueda completa + 2024, recomendado) | 358 | 16 | 3 | 0.868 (test) |
+
+![Evolución de hiperparámetros de Random Forest por etapa de búsqueda](https://raw.githubusercontent.com/Jerimy2021/Applied-Machine-Learning/develop/reports/figures/modelado_radar_hiperparametros.png)
+
+**En palabras simples:** de la etapa 1 a la 2 casi no cambia nada, porque
+el afinado solo prueba variantes cercanas al mejor resultado de la
+exploración. El salto grande es de la 2 a la 3: con 828 filas en vez de
+564 (47% más datos, y mejor balanceadas), el modelo puede permitirse
+árboles más profundos y ramas finales más chicas sin memorizar ruido, y
+necesita menos árboles para que el voto se estabilice. `max_features='sqrt'`
+no cambia en ninguna etapa. Resultado: el mejor recall de las 3 (0.868 en
+test, ver [Extensión validada: sumar 2024](#extensión-validada-sumar-2024)
+abajo).
+
 ## Experimento adicional: ¿ayuda el sobremuestreo sintético (SMOTENC)?
 
 **¿Qué es SMOTENC?** Genera filas sintéticas de la clase minoritaria
