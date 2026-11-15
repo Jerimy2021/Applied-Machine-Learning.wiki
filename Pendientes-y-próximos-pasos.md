@@ -14,19 +14,20 @@ la fuente 2024, así que el modelo reafinado sobre 2019-2022 + 2024
 [Modelado](Modelado)). El siguiente paso es evaluar si conviene llevarlo
 a producción o seguir iterando con más fuentes.
 
-## Decisiones que requieren al equipo de SST (no bloquean la entrega)
+## Cerrado con el equipo de SST (2026-11-15)
 
-Los 3 puntos siguientes ya tienen una propuesta concreta documentada;
-solo falta que SST los confirme, no es trabajo pendiente nuestro:
+Las 3 decisiones que quedaban abiertas ya se resolvieron con el equipo:
 
-- **Valores `6000` en días de descanso médico:** confirmar si el caso con
-  gravedad `MORTAL` es un dato real (lo parece) y qué hacer con los otros
-  3 casos sin cargo ANSI registrado.
-- **Posible doble registro:** 2 casos de una misma persona el mismo día
-  con gravedad distinta.
-- **Agrupar `lugar`, `fuente_peligro` y `puesto_trabajo`:** tienen
-  cientos de categorías, varias con un solo caso. Agruparlas requiere
-  criterio de dominio de SST que todavía no está disponible.
+- **Valores `6000` en días de descanso médico:** confirmado. Solo la fila
+  de 2021 (con `cargo_ansi = 6000`, código ANSI Z16.1 de fatalidad) es un
+  dato real, se restauró. Las otras 3 sí son error de tipeo, se
+  mantienen en `NA`.
+- **Posible doble registro:** confirmado que es el mismo accidente con 2
+  lesiones registradas en filas separadas, no un doble tipeo. No se tocó
+  ninguna fila.
+- **Agrupar `lugar`, `fuente_peligro` y `puesto_trabajo`:** el equipo
+  decide diferirlo al Hito 3, como parte del *feature engineering* del
+  próximo modelo (no es una limpieza pendiente de este hito).
 
 ## Fuera de alcance de esta fase (decisión del equipo, no un olvido)
 
