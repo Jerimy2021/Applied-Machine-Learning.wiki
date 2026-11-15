@@ -1,5 +1,11 @@
 # Pendientes y próximos pasos
 
+**Ninguno de los puntos de esta página bloquea Hito 1 ni Hito 2: ambos
+están completos y entregados** (ver [Home](Home)). Lo que sigue acá es
+(a) decisiones de negocio que dependen del equipo de SST, no de más
+trabajo técnico de nuestro lado, y (b) alcance que el equipo decidió
+dejar fuera de esta fase a propósito, con su justificación documentada.
+
 ## Siguiente paso inmediato
 
 SST confirmó la equivalencia `días de descanso > 0` = incapacitante para
@@ -8,7 +14,10 @@ la fuente 2024, así que el modelo reafinado sobre 2019-2022 + 2024
 [Modelado](Modelado)). El siguiente paso es evaluar si conviene llevarlo
 a producción o seguir iterando con más fuentes.
 
-## Decisiones que requieren al equipo de SST
+## Decisiones que requieren al equipo de SST (no bloquean la entrega)
+
+Los 3 puntos siguientes ya tienen una propuesta concreta documentada;
+solo falta que SST los confirme, no es trabajo pendiente nuestro:
 
 - **Valores `6000` en días de descanso médico:** confirmar si el caso con
   gravedad `MORTAL` es un dato real (lo parece) y qué hacer con los otros
@@ -19,7 +28,7 @@ a producción o seguir iterando con más fuentes.
   cientos de categorías, varias con un solo caso. Agruparlas requiere
   criterio de dominio de SST que todavía no está disponible.
 
-## Fuera de alcance de esta fase
+## Fuera de alcance de esta fase (decisión del equipo, no un olvido)
 
 - `experiencia_puesto` normalizada por separado de `experiencia_puesto_meses`,
   se conserva el texto original como referencia.

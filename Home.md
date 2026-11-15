@@ -5,11 +5,13 @@ Clasifica cada accidente reportado como incapacitante o no incapacitante,
 para que el área de SST priorice la atención con evidencia histórica en
 vez de solo criterio del supervisor.
 
-**Estado:** Hito 1 (ingesta, limpieza, EDA) e Hito 2 (modelado) completos.
-Modelo recomendado: Random Forest sobre 2019-2022 + 2024 (confirmado por
-SST), recall 0.868 en test y 0.852 en promedio sobre 10 particiones
-(rango 0.806 a 0.882). Detalle de qué sigue en
-[Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
+**Estado:** Hito 1 (ingesta, limpieza, EDA) e Hito 2 (modelado)
+**completos y entregados.** Modelo recomendado: Random Forest sobre
+2019-2022 + 2024 (confirmado por SST), recall 0.868 en test y 0.852 en
+promedio sobre 10 particiones (rango 0.806 a 0.882). Ningún punto de
+[Pendientes y próximos pasos](Pendientes-y-próximos-pasos) bloquea esta
+entrega: son decisiones de negocio que dependen del equipo de SST, no
+trabajo técnico sin terminar.
 
 ## Mapa del proyecto
 
@@ -20,7 +22,7 @@ SST), recall 0.868 en test y 0.852 en promedio sobre 10 particiones
 | [Exploración de datos (EDA)](Exploración-de-datos) | Qué cubre cada notebook y los hallazgos principales |
 | [Preparación de datos](Preparación-de-datos) | Estrategia de preparación, implementada en `src/` |
 | [Modelado](Modelado) | Comparación de 5 algoritmos, experimentación y modelo recomendado |
-| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Qué queda por decidir o construir |
+| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Decisiones que dependen de SST y alcance fuera de esta fase (no bloquean Hito 1/2) |
 
 ## Dónde está cada cosa en el repositorio
 
