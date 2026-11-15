@@ -6,12 +6,13 @@ para que el área de SST priorice la atención con evidencia histórica en
 vez de solo criterio del supervisor.
 
 **Estado:** Hito 1 (ingesta, limpieza, EDA) e Hito 2 (modelado)
-**completos y entregados.** Modelo recomendado: Random Forest sobre
-2019-2022 + 2024 (confirmado por SST), recall 0.868 en test y 0.852 en
-promedio sobre 10 particiones (rango 0.806 a 0.882). Ningún punto de
-[Pendientes y próximos pasos](Pendientes-y-próximos-pasos) bloquea esta
-entrega: son decisiones de negocio que dependen del equipo de SST, no
-trabajo técnico sin terminar.
+**completos y entregados, sin pendientes abiertos.** Modelo recomendado:
+Random Forest sobre 2019-2022 + 2024 (confirmado por SST), recall 0.868
+en test y 0.852 en promedio sobre 10 particiones (rango 0.806 a 0.882).
+Las 3 decisiones de negocio que dependían del equipo de SST ya se
+cerraron (2026-11-15); el único punto que sigue abierto es agrupar
+categorías de alta cardinalidad, diferido a propósito al Hito 3 (ver
+[Pendientes y próximos pasos](Pendientes-y-próximos-pasos)).
 
 ## Mapa del proyecto
 
@@ -22,7 +23,7 @@ trabajo técnico sin terminar.
 | [Exploración de datos (EDA)](Exploración-de-datos) | Qué cubre cada notebook y los hallazgos principales |
 | [Preparación de datos](Preparación-de-datos) | Estrategia de preparación, implementada en `src/` |
 | [Modelado](Modelado) | Comparación de 5 algoritmos, experimentación y modelo recomendado |
-| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Decisiones que dependen de SST y alcance fuera de esta fase (no bloquean Hito 1/2) |
+| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Decisiones ya cerradas con SST y alcance diferido a propósito al Hito 3 |
 
 ## Dónde está cada cosa en el repositorio
 

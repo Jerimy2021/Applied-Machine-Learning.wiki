@@ -54,19 +54,6 @@ los no incapacitantes, mientras SVM solo el 26%.
 
 ![Curvas ROC en test](https://raw.githubusercontent.com/Jerimy2021/Applied-Machine-Learning/develop/reports/figures/modelado_curvas_roc.png)
 
-## Validación con varias semillas
-
-Una sola partición train/test puede ser optimista o pesimista por azar
-con solo 564 filas. Reajustando el mismo Random Forest (mismos
-hiperparámetros, sin volver a buscarlos) sobre 10 particiones distintas:
-
-| | Recall mínimo | Recall promedio | Recall máximo | Desviación |
-|---|---|---|---|---|
-| Random Forest (2019-2022) | 0.710 | 0.813 | 0.968 | 0.080 |
-
-Las 10 particiones superan el 0.70 que fija el objetivo: el modelo no
-depende de haber tenido suerte con la partición del notebook.
-
 ## Modelo recomendado (2019-2022)
 
 **Random Forest**, con `max_depth=12`, `max_features=sqrt`,
@@ -103,6 +90,19 @@ necesita menos árboles para que el voto se estabilice. `max_features='sqrt'`
 no cambia en ninguna etapa. Resultado: el mejor recall de las 3 (0.868 en
 test, ver [Extensión validada: sumar 2024](#extensión-validada-sumar-2024)
 abajo).
+
+## Validación con varias semillas
+
+Una sola partición train/test puede ser optimista o pesimista por azar
+con solo 564 filas. Reajustando el mismo Random Forest (mismos
+hiperparámetros, sin volver a buscarlos) sobre 10 particiones distintas:
+
+| | Recall mínimo | Recall promedio | Recall máximo | Desviación |
+|---|---|---|---|---|
+| Random Forest (2019-2022) | 0.710 | 0.813 | 0.968 | 0.080 |
+
+Las 10 particiones superan el 0.70 que fija el objetivo: el modelo no
+depende de haber tenido suerte con la partición del notebook.
 
 ## Experimento adicional: ¿ayuda el sobremuestreo sintético (SMOTENC)?
 

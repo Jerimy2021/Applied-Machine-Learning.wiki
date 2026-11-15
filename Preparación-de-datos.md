@@ -47,13 +47,14 @@ mismo lado.
 (imputación, escalado, encoding) se ajusta solo con train, dentro de un
 pipeline.
 
-## Hallazgos para que el equipo decida
+## Hallazgos ya cerrados con SST (2026-11-15)
 
-- Los valores `6000` que se corrigieron a `NA` en días de descanso médico
-  podrían no ser todos un error de digitación: uno coincide con un
-  accidente de gravedad `MORTAL` y un cargo ANSI también de 6000, que
-  parece un dato real.
-- Hay 2 casos de una misma persona registrada el mismo día con gravedad
-  distinta, posible doble registro.
+- Los valores `6000` en días de descanso médico: solo la fila con
+  `cargo_ansi = 6000` (código ANSI Z16.1 de fatalidad) era un dato real,
+  se restauró. Las otras 3 sí eran error de digitación, se mantienen en
+  `NA`.
+- Los 2 casos de una misma persona registrada el mismo día con gravedad
+  distinta: confirmado que es un mismo accidente con 2 lesiones en filas
+  separadas, no un doble registro.
 
-Ver [Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
+Detalle en [Pendientes y próximos pasos](Pendientes-y-próximos-pasos).
