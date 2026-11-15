@@ -23,7 +23,7 @@ categorías de alta cardinalidad, diferido a propósito al Hito 3 (ver
 | [Exploración de datos (EDA)](Exploración-de-datos) | Qué cubre cada notebook y los hallazgos principales |
 | [Preparación de datos](Preparación-de-datos) | Estrategia de preparación, implementada en `src/` |
 | [Modelado](Modelado) | Comparación de 5 algoritmos, experimentación y modelo recomendado |
-| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Decisiones ya cerradas con SST y alcance diferido a propósito al Hito 3 |
+| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Lo único que sigue abierto hacia el Hito 3 |
 
 ## Dónde está cada cosa en el repositorio
 
