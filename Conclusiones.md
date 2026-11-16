@@ -22,20 +22,26 @@ el recall de forma monótona cuanto más balanceo sintético se agrega,
 porque suaviza la frontera de decisión justo en la dirección contraria a
 la que pide el objetivo del proyecto.
 
-## Qué sigue abierto, a propósito
+## El proyecto está completo: Hito 3 también
 
-Agrupar `lugar`, `fuente_peligro` y `puesto_trabajo` (cientos de
-categorías, muchas con un solo caso) queda diferido al Hito 3 como
-trabajo de *feature engineering*, no es un pendiente de limpieza de este
-modelo (ver [Pendientes y próximos pasos](Pendientes-y-próximos-pasos)).
-La app del Hito 3 (dashboard + predicción, ver
-[README sección 11](https://github.com/Jerimy2021/Applied-Machine-Learning#11-app-del-hito-3-dashboard--predicción))
-despliega el modelo del Hito 2 **sin cambios**: el agrupamiento de
-categorías no es parte de esa entrega.
+El modelo recomendado quedó desplegado en una app pública y gratis, con
+un dashboard de resultados y un formulario de predicción en vivo:
+**[applied-machine-learning-ntgcxzubih4xqpmq8rpfay.streamlit.app](https://applied-machine-learning-ntgcxzubih4xqpmq8rpfay.streamlit.app)**
+(código en [app/](https://github.com/Jerimy2021/Applied-Machine-Learning/tree/develop/app),
+ver [README sección 11](https://github.com/Jerimy2021/Applied-Machine-Learning#11-app-del-hito-3-dashboard--predicción)).
+La app usa el modelo del Hito 2 **sin cambios**.
+
+## Alcance de este proyecto
+
+`lugar`, `fuente_peligro` y `puesto_trabajo` (cientos de categorías,
+muchas con un solo caso) no se agruparon; el modelo las usa tal cual.
+Con los 3 hitos del proyecto completos, esto queda fuera de alcance, no
+diferido a ningún hito futuro (ver
+[Pendientes y próximos pasos](Pendientes-y-próximos-pasos)).
 
 ## Limitaciones
 
 `experiencia_puesto_meses`, `sexo`, `area_responsabilidad` y `anio`
 quedan fuera de X (su disponibilidad depende de la clase objetivo en el
 período de entrenamiento, ver [Preparación de datos](Preparación-de-datos)).
-El texto libre (`descripcion_accidente`) tampoco se usa todavía.
+El texto libre (`descripcion_accidente`) tampoco se usa.
