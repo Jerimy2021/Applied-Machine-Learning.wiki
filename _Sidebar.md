@@ -6,6 +6,7 @@
 - [Exploración de datos](Exploración-de-datos)
 - [Preparación de datos](Preparación-de-datos)
 - [Modelado](Modelado)
+- [Conclusiones](Conclusiones)
 - [Pendientes y próximos pasos](Pendientes-y-próximos-pasos)
 
 **Repositorio**
