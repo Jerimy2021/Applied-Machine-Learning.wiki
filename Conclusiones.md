@@ -31,17 +31,14 @@ un dashboard de resultados y un formulario de predicción en vivo:
 ver [README sección 11](https://github.com/Jerimy2021/Applied-Machine-Learning#11-app-del-hito-3-dashboard--predicción)).
 La app usa el modelo del Hito 2 **sin cambios**.
 
-## Alcance de este proyecto
-
-`lugar`, `fuente_peligro` y `puesto_trabajo` (cientos de categorías,
-muchas con un solo caso) no se agruparon; el modelo las usa tal cual.
-Con los 3 hitos del proyecto completos, esto queda fuera de alcance, no
-diferido a ningún hito futuro (ver
-[Pendientes y próximos pasos](Pendientes-y-próximos-pasos)).
-
 ## Limitaciones
 
-`experiencia_puesto_meses`, `sexo`, `area_responsabilidad` y `anio`
-quedan fuera de X (su disponibilidad depende de la clase objetivo en el
-período de entrenamiento, ver [Preparación de datos](Preparación-de-datos)).
-El texto libre (`descripcion_accidente`) tampoco se usa.
+- `lugar`, `fuente_peligro` y `puesto_trabajo` (cientos de categorías,
+  muchas con un solo caso) no se agruparon; el modelo las usa tal cual
+  (agruparlas requiere un criterio de dominio de SST que no estuvo
+  disponible, ver la bitácora del
+  [diccionario de datos](https://github.com/Jerimy2021/Applied-Machine-Learning/blob/develop/reports/diccionario_datos.md#8-bitácora-de-decisiones)).
+- `experiencia_puesto_meses`, `sexo`, `area_responsabilidad` y `anio`
+  quedan fuera de X (su disponibilidad depende de la clase objetivo en
+  el período de entrenamiento, ver [Preparación de datos](Preparación-de-datos)).
+- El texto libre (`descripcion_accidente`) tampoco se usa.

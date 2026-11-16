@@ -15,12 +15,7 @@ del diccionario de datos.
   dashboard y predicción en vivo:
   [applied-machine-learning-ntgcxzubih4xqpmq8rpfay.streamlit.app](https://applied-machine-learning-ntgcxzubih4xqpmq8rpfay.streamlit.app).
 
-## Fuera de alcance del proyecto (no diferido, cerrado)
-
-- **Agrupar `lugar`, `fuente_peligro` y `puesto_trabajo`:** tienen
-  cientos de categorías, varias con un solo caso; el modelo las usa tal
-  cual. Una entrada anterior de esta página decía que esto quedaba
-  "diferido al Hito 3" — era impreciso: el Hito 3 de este curso es
-  visualización y comunicación, no *feature engineering*, y con los 3
-  hitos completos no hay un hito futuro al que diferir esto. Queda
-  fuera de alcance del proyecto tal como se entregó, no pendiente.
+Las limitaciones conocidas del modelo (categorías sin agrupar, columnas
+excluidas de X, texto libre sin usar) están en
+[Conclusiones](Conclusiones), no acá: esta página es solo para trabajo
+pendiente, y no queda ninguno.

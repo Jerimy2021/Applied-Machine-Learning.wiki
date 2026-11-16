@@ -12,10 +12,8 @@ recall 0.868 en test y 0.852 en promedio sobre 10 particiones (rango
 0.806 a 0.882), desplegado en una app pública y gratis:
 **[applied-machine-learning-ntgcxzubih4xqpmq8rpfay.streamlit.app](https://applied-machine-learning-ntgcxzubih4xqpmq8rpfay.streamlit.app)**.
 Las 3 decisiones de negocio que dependían del equipo de SST ya se
-cerraron (2026-11-15). Agrupar categorías de alta cardinalidad
-(`lugar`, `fuente_peligro`, `puesto_trabajo`) queda fuera de alcance de
-los 3 hitos, no diferido a ninguno futuro (ver
-[Pendientes y próximos pasos](Pendientes-y-próximos-pasos)).
+cerraron (2026-11-15). Limitaciones conocidas del modelo en
+[Conclusiones](Conclusiones).
 
 ## Mapa del proyecto
 
@@ -27,7 +25,7 @@ los 3 hitos, no diferido a ninguno futuro (ver
 | [Preparación de datos](Preparación-de-datos) | Estrategia de preparación, implementada en `src/` |
 | [Modelado](Modelado) | Comparación de 5 algoritmos, experimentación y modelo recomendado |
 | [Conclusiones](Conclusiones) | Síntesis del Hito 2: qué se logró, qué se descartó y por qué, y el alcance final del proyecto |
-| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Qué quedó fuera de alcance a propósito (los 3 hitos están completos) |
+| [Pendientes y próximos pasos](Pendientes-y-próximos-pasos) | Confirma que no queda nada pendiente: los 3 hitos están completos |
 
 ## Dónde está cada cosa en el repositorio
 
